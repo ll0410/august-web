@@ -63,8 +63,9 @@
     "vue-tsc": "^3.3.7"
   },
   "simple-git-hooks": {
-    "pre-commit": "npx lint-staged",
-    "commit-msg": "npx --no -- commitlint --edit $1"
+    "prepare-commit-msg": "[ -n \"$2\" ] && exit 0; exec < /dev/tty && bunx --no -- cz --hook",
+    "pre-commit": "bunx lint-staged",
+    "commit-msg": "bunx --no -- commitlint --edit $1"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,vue}": [
